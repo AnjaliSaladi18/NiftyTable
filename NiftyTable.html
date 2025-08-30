@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NIFTY Dashboard</title>
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(to bottom, #cce4c6 0%, #f8f8f8 20%);
+            height: 100%;
+            font-family: Arial, sans-serif;
+            color: #364155;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .nifty-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a1a1a;
+        
+        }
+
+        .nifty-title span {
+            font-weight: 600;
+            margin-left: 4px;
+            font-size: 18px;
+            color: #2c2c2c;
+        }
+
+        .filters select {
+            margin-left: 10px;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 120px;
+        }
+
+        .table-wrapper {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+            padding: 0 24px 24px 24px;
+            overflow-x: auto;
+        }
+
+        .nifty-summary-tabs {
+            background-color: white;
+        }
+
+        .nifty-summary-tabs th {
+            background-color: white !important;
+            padding: 20px 10px;
+            border-bottom: none !important;
+            text-align: center;
+        }
+
+        .nifty-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0 10px;
+        }
+
+        .nifty-table thead {
+            background: #eeeeee;
+        }
+
+        .nifty-table thead th {
+            padding: 20px;
+            font-size: 14px;
+            font-weight: 400;
+            text-align: center;
+            border-bottom: none;
+        }
+
+        .nifty-table tbody td {
+            padding: 5px;
+            text-align: center;
+            font-weight: 600;
+            border-bottom: 1px solid #364155;
+        }
+        .nifty-table tbody tr:hover {
+            .strike-chip {
+                background-color: transparent !important;
+            }
+        }
+
+        .nifty-table tbody tr:hover {
+            background: none;
+        }
+
+        .nifty-table tbody tr:hover td {
+            background: #c6dbef;
+            box-shadow: inset 0 -6px 0 #fff, inset 0 6px 0 #fff;
+        }
+
+        .nifty-table tbody tr:hover td:first-child{
+            border-radius: 8px 0 0 8px;
+        }
+
+        .nifty-table tbody tr:hover td:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        .trend-bullish {
+            color: #039855;
+        }
+
+        .trend-bearish {
+            color: #c14a3d;
+        }
+
+        .summary-label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            display: block;
+            font-weight: bold;
+            font-size: 1.15rem;
+        }
+
+        .summary-green {
+            color: #039855 !important;
+        }
+
+        .ratio-pos {
+            color: #039855;
+            font-size: 0.94em;
+            margin-left: 4px;
+        }
+
+        .strike-chip {
+            background: #eeeeee;
+            border-radius: 12px;
+            padding: 4px 16px;
+            display: inline-block;
+            min-width: 70px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-row">
+        <h1 class="nifty-title">NIFTY <span>24721.2</span></h1>
+        <div class="filters">
+            <select>
+                <option>NIFTY</option>
+            </select>
+            <select>
+                <option>All Strikes</option>
+            </select>
+            <select>
+                <option>24 Aug</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="nifty-table">
+            <thead class="nifty-summary-tabs">
+                <tr>
+                    <th><span class="summary-label">Total Put OI Change</span><span class="summary-value">1178818</span>
+                    </th>
+                    <th><span class="summary-label">Total Call OI Change</span><span class="summary-value">709243</span>
+                    </th>
+                    <th><span class="summary-label">Imbalance (%)</span><span class="summary-value">24.87%</span></th>
+                    <th><span class="summary-label">NIFTY</span><span class="summary-value">24721.2</span></th>
+                    <th><span class="summary-label">Total Put OI</span><span class="summary-value">1719272</span></th>
+                    <th><span class="summary-label">Total Call OI</span><span class="summary-value">1861188</span></th>
+                    <th><span class="summary-label">Total Ratio</span><span class="summary-value">1.06 <span
+                                class="ratio-pos summary-green">(+0.06)</span></span></th>
+                    <th><span class="summary-label">Overall Trend</span><span
+                            class="summary-value summary-green">Bullish</span></th>
+                </tr>
+            </thead>
+            <thead>
+                <tr>
+                    <th>Put OI Change</th>
+                    <th>Call OI Change</th>
+                    <th>Imbalance (%)</th>
+                    <th>Strike <i class="fi fi-rr-arrow-down"></i></th>
+                    <th>Put OI</th>
+                    <th>Call OI</th>
+                    <th>Ratio</th>
+                    <th>Trend</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>54146</td>
+                    <td>1826</td>
+                    <td>93.48</td>
+                    <td><span class="strike-chip">24300</span></td>
+                    <td>100897</td>
+                    <td>31025</td>
+                    <td>33.12</td>
+                    <td class="trend-bullish">Bullish</td>
+                </tr>
+                <tr>
+                    <td>24587</td>
+                    <td>1073</td>
+                    <td>95.98</td>
+                    <td><span class="strike-chip">24350</span></td>
+                    <td>70417</td>
+                    <td>1357</td>
+                    <td>51.89</td>
+                    <td class="trend-bullish">Bullish</td>
+                </tr>
+                <tr>
+                    <td>54588</td>
+                    <td>7103</td>
+                    <td>85.54</td>
+                    <td><span class="strike-chip">24400</span></td>
+                    <td>136826</td>
+                    <td>96966</td>
+                    <td>14.14</td>
+                    <td class="trend-bullish">Bullish</td>
+                </tr>
+                <tr>
+                    <td>54146</td>
+                    <td>1826</td>
+                    <td>93.48</td>
+                    <td><span class="strike-chip">24300</span></td>
+                    <td>100897</td>
+                    <td>31025</td>
+                    <td>33.12</td>
+                    <td class="trend-bullish">Bullish</td>
+                </tr>
+                <tr>
+                    <td>24587</td>
+                    <td>1073</td>
+                    <td>95.98</td>
+                    <td><span class="strike-chip">24350</span></td>
+                    <td>70417</td>
+                    <td>1357</td>
+                    <td>51.89</td>
+                    <td class="trend-bullish">Bullish</td>
+                </tr>
+                <tr>
+                    <td>54588</td>
+                    <td>7103</td>
+                    <td>85.54</td>
+                    <td><span class="strike-chip">24400</span></td>
+                    <td>136826</td>
+                    <td>96966</td>
+                    <td>14.14</td>
+                    <td class="trend-bullish">Bullish</td>
+                </tr>
+                <tr>
+                    <td>54146</td>
+                    <td>1826</td>
+                    <td>93.48</td>
+                    <td><span class="strike-chip">24300</span></td>
+                    <td>100897</td>
+                    <td>31025</td>
+                    <td>33.12</td>
+                    <td class="trend-bullish">Bullish</td>
+                </tr>
+                <tr>
+                    <td>24587</td>
+                    <td>1073</td>
+                    <td>95.98</td>
+                    <td><span class="strike-chip">24350</span></td>
+                    <td>70417</td>
+                    <td>1357</td>
+                    <td>51.89</td>
+                    <td class="trend-bullish">Bullish</td>
+                </tr>
+                <tr>
+                    <td>45875</td>
+                    <td>169936</td>
+                    <td>67.56</td>
+                    <td><span class="strike-chip">24700</span></td>
+                    <td>11444</td>
+                    <td>15454</td>
+                    <td>14.45</td>
+                    <td class="trend-bearish">Bearish</td>
+                </tr>
+                <tr>
+                    <td>988749</td>
+                    <td>23674</td>
+                    <td>-143.92</td>
+                    <td><span class="strike-chip">24850</span></td>
+                    <td>144967</td>
+                    <td>9987</td>
+                    <td>0.26</td>
+                    <td class="trend-bearish">Bearish</td>
+                </tr>
+                <tr>
+                    <td>45875</td>
+                    <td>169936</td>
+                    <td>67.56</td>
+                    <td><span class="strike-chip">24700</span></td>
+                    <td>11444</td>
+                    <td>15454</td>
+                    <td>14.45</td>
+                    <td class="trend-bearish">Bearish</td>
+                </tr>
+                <tr>
+                    <td>988749</td>
+                    <td>23674</td>
+                    <td>-143.92</td>
+                    <td><span class="strike-chip">24850</span></td>
+                    <td>144967</td>
+                    <td>9987</td>
+                    <td>0.26</td>
+                    <td class="trend-bearish">Bearish</td>
+                </tr>
+                <tr>
+                    <td>45875</td>
+                    <td>169936</td>
+                    <td>67.56</td>
+                    <td><span class="strike-chip">24700</span></td>
+                    <td>11444</td>
+                    <td>15454</td>
+                    <td>14.45</td>
+                    <td class="trend-bearish">Bearish</td>
+                </tr>
+                <tr>
+                    <td>988749</td>
+                    <td>23674</td>
+                    <td>-143.92</td>
+                    <td><span class="strike-chip">24850</span></td>
+                    <td>144967</td>
+                    <td>9987</td>
+                    <td>0.26</td>
+                    <td class="trend-bearish">Bearish</td>
+                </tr>
+                <tr>
+                    <td>45875</td>
+                    <td>169936</td>
+                    <td>67.56</td>
+                    <td><span class="strike-chip">24700</span></td>
+                    <td>11444</td>
+                    <td>15454</td>
+                    <td>14.45</td>
+                    <td class="trend-bearish">Bearish</td>
+                </tr>
+                <tr>
+                    <td>988749</td>
+                    <td>23674</td>
+                    <td>-143.92</td>
+                    <td><span class="strike-chip">24850</span></td>
+                    <td>144967</td>
+                    <td>9987</td>
+                    <td>0.26</td>
+                    <td class="trend-bearish">Bearish</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
